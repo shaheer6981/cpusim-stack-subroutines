@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Machine [
+<!ELEMENT Machine (PunctChar*, Field*, FileChannel*, Register*, RegisterArray*, ConditionBit*, RAM*, Set*, Test*, Increment*, Shift*, Logical*, Arithmetic*, Branch*, TransferRtoR*, TransferRtoA*, TransferAtoR*, Decode*, SetCondBit*, IO*, MemoryAccess*, End, Comment*, EQU*, FetchSequence, MachineInstruction*, HighlightingInfo?, LoadingInfo?, IndexingInfo?, ProgramCounterInfo?, ModuleWindowsInfo?) >
+<!ATTLIST Machine name CDATA "unnamed">
+<!ELEMENT PunctChar EMPTY>
+<!ATTLIST PunctChar char CDATA #REQUIRED use  (symbol|token|label|comment|pseudo|illegal) #REQUIRED>
+<!ELEMENT Field (FieldValue*)>
+<!ATTLIST Field name CDATA #REQUIRED type  (required|optional|ignored) #REQUIRED numBits CDATA #REQUIRED relativity (absolute|pcRelativePreIncr|pcRelativePostIncr) #REQUIRED defaultValue CDATA #REQUIRED signed (true|false) #REQUIRED id ID #REQUIRED>
+<!ELEMENT FieldValue EMPTY>
+<!ATTLIST FieldValue name CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT FileChannel EMPTY>
+<!ATTLIST FileChannel file CDATA #REQUIRED id CDATA #REQUIRED>
+<!ELEMENT Register EMPTY>
+<!ATTLIST Register name CDATA #REQUIRED width CDATA #REQUIRED initialValue CDATA #REQUIRED readOnly (true|false) "false" id ID #REQUIRED>
+<!ELEMENT RegisterArray (Register+)>
+<!ATTLIST RegisterArray name CDATA #REQUIRED width CDATA #REQUIRED length CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT ConditionBit EMPTY>
+<!ATTLIST ConditionBit name CDATA #REQUIRED bit CDATA #REQUIRED register IDREF #REQUIRED halt (true|false) "false" id ID #REQUIRED>
+<!ELEMENT RAM EMPTY>
+<!ATTLIST RAM name CDATA #REQUIRED length CDATA #REQUIRED id ID #REQUIRED cellSize CDATA "8">
+<!ELEMENT Increment EMPTY>
+<!ATTLIST Increment name CDATA #REQUIRED register IDREF #REQUIRED overflowBit IDREF #IMPLIED carryBit IDREF #IMPLIED delta CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Arithmetic EMPTY>
+<!ATTLIST Arithmetic name CDATA #REQUIRED type (ADD|SUBTRACT|MULTIPLY|DIVIDE) #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED destination IDREF #REQUIRED overflowBit IDREF #IMPLIED  carryBit IDREF #IMPLIED  id ID #REQUIRED>
+<!ELEMENT TransferRtoR EMPTY>
+<!ATTLIST TransferRtoR name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT TransferRtoA EMPTY>
+<!ATTLIST TransferRtoA name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED index IDREF #REQUIRED indexStart CDATA #IMPLIED indexNumBits CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT TransferAtoR EMPTY>
+<!ATTLIST TransferAtoR name CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED dest IDREF #REQUIRED destStartBit CDATA #REQUIRED numBits CDATA #REQUIRED index IDREF #REQUIRED indexStart CDATA #IMPLIED indexNumBits CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT Shift EMPTY>
+<!ATTLIST Shift name CDATA #REQUIRED source IDREF #REQUIRED destination IDREF #REQUIRED type (logical | arithmetic | cyclic) #REQUIRED direction (right | left) #REQUIRED distance CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Branch EMPTY>
+<!ATTLIST Branch name CDATA #REQUIRED amount CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Logical EMPTY>
+<!ATTLIST Logical name CDATA #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED destination IDREF #REQUIRED type (AND | OR | NAND | NOR | XOR | NOT) #REQUIRED id ID #REQUIRED>
+<!ELEMENT Set EMPTY>
+<!ATTLIST Set name CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED numBits CDATA #REQUIRED value CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Test EMPTY >
+<!ATTLIST Test name CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED numBits CDATA #REQUIRED comparison (EQ | NE | LT | GT | LE | GE ) #REQUIRED value CDATA #REQUIRED omission CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Decode EMPTY >
+<!ATTLIST Decode name CDATA #REQUIRED ir IDREF #REQUIRED id ID #REQUIRED>
+<!ELEMENT IO EMPTY >
+<!ATTLIST IO name CDATA #REQUIRED direction (input | output) #REQUIRED type (integer | ascii | unicode) #REQUIRED buffer IDREF #REQUIRED connection CDATA #IMPLIED id ID #REQUIRED>
+<!ELEMENT MemoryAccess EMPTY >
+<!ATTLIST MemoryAccess name CDATA #REQUIRED direction (read | write ) #REQUIRED memory IDREF #REQUIRED data IDREF #REQUIRED address IDREF #REQUIRED id ID #REQUIRED>
+<!ELEMENT SetCondBit EMPTY >
+<!ATTLIST SetCondBit name CDATA #REQUIRED bit IDREF #REQUIRED value (0 | 1) #REQUIRED id ID #REQUIRED>
+<!ELEMENT End EMPTY>
+<!ATTLIST End id ID #REQUIRED>
+<!ELEMENT Comment EMPTY>
+<!ATTLIST Comment name CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT Microinstruction EMPTY>
+<!ATTLIST Microinstruction microRef IDREF #REQUIRED>
+<!ELEMENT MachineInstruction (Microinstruction*)>
+<!ATTLIST MachineInstruction name CDATA #REQUIRED opcode CDATA #REQUIRED instructionFormat CDATA #REQUIRED assemblyFormat CDATA #REQUIRED instructionColors CDATA #REQUIRED assemblyColors CDATA #REQUIRED>
+<!ELEMENT FetchSequence (Microinstruction*) >
+<!ELEMENT EQU EMPTY>
+<!ATTLIST EQU name CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT HighlightingInfo (RegisterRAMPair*)>
+<!ELEMENT RegisterRAMPair EMPTY>
+<!ATTLIST RegisterRAMPair register IDREF #REQUIRED ram IDREF #REQUIRED dynamic (true|false) #REQUIRED>
+<!ELEMENT LoadingInfo EMPTY>
+<!ATTLIST LoadingInfo ram IDREF #IMPLIED startingAddress CDATA "0">
+<!ELEMENT IndexingInfo EMPTY>
+<!ATTLIST IndexingInfo indexFromRight CDATA "false">
+<!ELEMENT ProgramCounterInfo EMPTY>
+<!ATTLIST ProgramCounterInfo programCounter IDREF #REQUIRED>
+<!ELEMENT ModuleWindowsInfo ((RegisterWindowInfo | RegisterArrayWindowInfo | RAMWindowInfo)*) >
+<!ELEMENT RegisterWindowInfo EMPTY>
+<!ATTLIST RegisterWindowInfo top CDATA "50" left CDATA "50" width CDATA "300" height CDATA "150" base (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode)  "Decimal">
+<!ELEMENT RegisterArrayWindowInfo EMPTY>
+<!ATTLIST RegisterArrayWindowInfo array IDREF #REQUIRED top CDATA "50" left CDATA "50" width CDATA "300" height CDATA "150" base (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode) "Decimal">
+<!ELEMENT RAMWindowInfo EMPTY>
+<!ATTLIST RAMWindowInfo ram IDREF #REQUIRED cellSize CDATA "1" top CDATA "50" left CDATA "50" width CDATA "450" height CDATA "450" contentsbase (Decimal|Binary|Hexadecimal|Ascii|UnsignedDec|Unicode) "Decimal" addressbase (Decimal|Binary|Hexadecimal) "Decimal">
+]>
+
+<Machine name="StackMachine" >
+	<!--............. Punctuation Options .............-->
+	<PunctChar char="!" use="symbol" />
+	<PunctChar char="#" use="symbol" />
+	<PunctChar char="$" use="symbol" />
+	<PunctChar char="%" use="symbol" />
+	<PunctChar char="&amp;" use="symbol" />
+	<PunctChar char="^" use="symbol" />
+	<PunctChar char="_" use="symbol" />
+	<PunctChar char="`" use="symbol" />
+	<PunctChar char="*" use="symbol" />
+	<PunctChar char="?" use="symbol" />
+	<PunctChar char="@" use="symbol" />
+	<PunctChar char="~" use="symbol" />
+	<PunctChar char="+" use="symbol" />
+	<PunctChar char="-" use="symbol" />
+	<PunctChar char="(" use="token" />
+	<PunctChar char=")" use="token" />
+	<PunctChar char="," use="token" />
+	<PunctChar char="/" use="token" />
+	<PunctChar char="=" use="token" />
+	<PunctChar char="[" use="token" />
+	<PunctChar char="\" use="token" />
+	<PunctChar char="]" use="token" />
+	<PunctChar char="{" use="token" />
+	<PunctChar char="|" use="token" />
+	<PunctChar char="}" use="token" />
+	<PunctChar char="." use="pseudo" />
+	<PunctChar char=":" use="label" />
+	<PunctChar char=";" use="comment" />
+
+	<!--......... machine instruction fields ............-->
+	<Field name="OP" type="required" numBits="4" relativity="absolute" signed="true" defaultValue="0" id="model.Field290603c">
+	</Field>
+	<Field name="ADDR" type="required" numBits="12" relativity="absolute" signed="false" defaultValue="0" id="model.Field6001dbb4">
+	</Field>
+	<Field name="REGISTER" type="required" numBits="16" relativity="absolute" signed="true" defaultValue="0" id="model.Field5aeb93e4">
+	</Field>
+
+	<!--............. FileChannels .................-->
+	<!-- none -->
+
+	<!--............. registers .....................-->
+	<Register name="AC" width="16" initialValue="0" readOnly="false" id="model.module.Register430740d1" />
+	<Register name="AR" width="12" initialValue="0" readOnly="false" id="model.module.Register54e0e921" />
+	<Register name="DR" width="16" initialValue="0" readOnly="false" id="model.module.Register51b62058" />
+	<Register name="E" width="1" initialValue="0" readOnly="false" id="model.module.Register3a111bb1" />
+	<Register name="FAULT" width="2" initialValue="0" readOnly="false" id="model.module.Register2e075d92" />
+	<Register name="IR" width="16" initialValue="0" readOnly="false" id="model.module.Register4369c5ea" />
+	<Register name="PC" width="12" initialValue="0" readOnly="false" id="model.module.Register10939547" />
+	<Register name="S" width="1" initialValue="0" readOnly="false" id="model.module.Register7047d3ed" />
+	<Register name="SB" width="16" initialValue="0" readOnly="false" id="model.module.Register487938d8" />
+	<Register name="SP" width="12" initialValue="1792" readOnly="false" id="model.module.Register58c9132d" />
+
+	<!--............. register arrays ...............-->
+	<!-- none -->
+
+	<!--............. condition bits ................-->
+	<ConditionBit name="CARRY-BIT" bit="0" register="model.module.Register3a111bb1" halt="false" id="model.module.ConditionBit42b992c7" />
+	<ConditionBit name="HALT-BIT" bit="0" register="model.module.Register7047d3ed" halt="true" id="model.module.ConditionBit4f7259ef" />
+
+	<!--............. rams ..........................-->
+	<RAM name="MAIN" length="4096" cellSize="16" id="model.module.RAMd51afd5" />
+
+	<!--............. set ...........................-->
+	<Set name="FAULT_1" register="model.module.Register2e075d92" start="0" numBits="2" value="1" id="model.microinstruction.CpusimSet76a1db56" />
+	<Set name="FAULT_2" register="model.module.Register2e075d92" start="0" numBits="2" value="2" id="model.microinstruction.CpusimSet3aeb6bee" />
+	<Set name="SB_CLEAR" register="model.module.Register487938d8" start="0" numBits="16" value="0" id="model.microinstruction.CpusimSet623642a0" />
+
+	<!--............. test ..........................-->
+	<Test name="DR!=0" register="model.module.Register51b62058" start="0" numBits="16" comparison="NE" value="0" omission="1" id="model.microinstruction.Testbfcf642" />
+	<Test name="TEST_NOT_EMPTY" register="model.module.Register58c9132d" start="0" numBits="12" comparison="GT" value="1792" omission="3" id="model.microinstruction.Test37cc7788" />
+	<Test name="TEST_NOT_FULL" register="model.module.Register58c9132d" start="0" numBits="12" comparison="LT" value="1856" omission="3" id="model.microinstruction.Test3dad1fc2" />
+
+	<!--............. increment .....................-->
+	<Increment name="DR&lt;-DR+1" register="model.module.Register51b62058" delta="1" id="model.microinstruction.Increment432402fe" />
+	<Increment name="INCR-PC" register="model.module.Register10939547" delta="1" id="model.microinstruction.Increment7600add3" />
+	<Increment name="SP_DEC" register="model.module.Register58c9132d" delta="-1" id="model.microinstruction.Increment3618afe8" />
+	<Increment name="SP_INC" register="model.module.Register58c9132d" delta="1" id="model.microinstruction.Increment137a6c18" />
+
+	<!--............. shift .........................-->
+	<!-- none -->
+
+	<!--............. logical .......................-->
+	<Logical name="AC&lt;- AC NAND DR" type="NAND" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" id="model.microinstruction.Logical486088ac" />
+	<Logical name="AC&lt;- AC NOR DR" type="NOR" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" id="model.microinstruction.Logical4215dda4" />
+	<Logical name="AC&lt;- AC OR DR" type="OR" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" id="model.microinstruction.Logical72f9e734" />
+	<Logical name="AC&lt;- AC XOR DR" type="XOR" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" id="model.microinstruction.Logical27f059a2" />
+	<Logical name="AC&lt;-AC AND DR" type="AND" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" id="model.microinstruction.Logical6b199018" />
+	<Logical name="AC&lt;-NOT AC" type="NOT" source1="model.module.Register430740d1" source2="model.module.Register430740d1" destination="model.module.Register430740d1" id="model.microinstruction.Logical70d8822" />
+
+	<!--............. arithmetic ....................-->
+	<Arithmetic name="AC&lt;-AC*DR" type="MULTIPLY" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" carryBit="model.module.ConditionBit42b992c7" id="model.microinstruction.Arithmetic1fe86c15" />
+	<Arithmetic name="AC&lt;-AC+DR" type="ADD" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" carryBit="model.module.ConditionBit42b992c7" id="model.microinstruction.Arithmetic3856a6a0" />
+	<Arithmetic name="AC&lt;-AC-DR" type="SUBTRACT" source1="model.module.Register430740d1" source2="model.module.Register51b62058" destination="model.module.Register430740d1" carryBit="model.module.ConditionBit42b992c7" id="model.microinstruction.Arithmetic53717510" />
+
+	<!--............. branch ........................-->
+	<!-- none -->
+
+	<!--............. transferRtoR ..................-->
+	<TransferRtoR name="AC&lt;-DR" source="model.module.Register51b62058" srcStartBit="0" dest="model.module.Register430740d1" destStartBit="0" numBits="16" id="model.microinstruction.TransferRtoR607d44e6" />
+	<TransferRtoR name="AC_FROM_SB" source="model.module.Register487938d8" srcStartBit="0" dest="model.module.Register430740d1" destStartBit="0" numBits="16" id="model.microinstruction.TransferRtoR6d5bcb45" />
+	<TransferRtoR name="AR&lt;-IR[4-15]" source="model.module.Register4369c5ea" srcStartBit="4" dest="model.module.Register54e0e921" destStartBit="0" numBits="12" id="model.microinstruction.TransferRtoR3e8f115d" />
+	<TransferRtoR name="AR&lt;-PC" source="model.module.Register10939547" srcStartBit="0" dest="model.module.Register54e0e921" destStartBit="0" numBits="12" id="model.microinstruction.TransferRtoR1e581d48" />
+	<TransferRtoR name="PC&lt;-AR" source="model.module.Register54e0e921" srcStartBit="0" dest="model.module.Register10939547" destStartBit="0" numBits="12" id="model.microinstruction.TransferRtoR45879590" />
+	<TransferRtoR name="PC_FROM_SB" source="model.module.Register487938d8" srcStartBit="4" dest="model.module.Register10939547" destStartBit="0" numBits="12" id="model.microinstruction.TransferRtoR22fe9a55" />
+	<TransferRtoR name="SB_FROM_AC" source="model.module.Register430740d1" srcStartBit="0" dest="model.module.Register487938d8" destStartBit="0" numBits="16" id="model.microinstruction.TransferRtoR3b9b9c3a" />
+	<TransferRtoR name="SB_FROM_PC" source="model.module.Register10939547" srcStartBit="0" dest="model.module.Register487938d8" destStartBit="4" numBits="12" id="model.microinstruction.TransferRtoR112f2c70" />
+
+	<!--............. transferRtoA ..................-->
+	<!-- none -->
+
+	<!--............. transferAtoR ..................-->
+	<!-- none -->
+
+	<!--............. decode ........................-->
+	<Decode name="DECODE-IR" ir="model.module.Register4369c5ea" id="model.microinstruction.Decode2e2a8cb1" />
+
+	<!--............. set condition bit .............-->
+	<SetCondBit name="HALT" bit="model.module.ConditionBit4f7259ef" value="1" id="model.microinstruction.SetCondBit779afe2d" />
+
+	<!--............. io ............................-->
+	<IO name="INPUT" direction="input" type="integer" buffer="model.module.Register430740d1" connection="[Console]" id="model.microinstruction.IO7496408b" />
+	<IO name="OUTPUT" direction="output" type="integer" buffer="model.module.Register430740d1" connection="[Console]" id="model.microinstruction.IO2083197a" />
+
+	<!--............. memory access .................-->
+	<MemoryAccess name="DR&lt;-MAIN[AR]" direction="read" memory="model.module.RAMd51afd5" data="model.module.Register51b62058" address="model.module.Register54e0e921" id="model.microinstruction.MemoryAccess1d928308" />
+	<MemoryAccess name="IR&lt;-MAIN[AR]" direction="read" memory="model.module.RAMd51afd5" data="model.module.Register4369c5ea" address="model.module.Register54e0e921" id="model.microinstruction.MemoryAccess5bc61a29" />
+	<MemoryAccess name="MAIN[AR]&lt;-AC" direction="write" memory="model.module.RAMd51afd5" data="model.module.Register430740d1" address="model.module.Register54e0e921" id="model.microinstruction.MemoryAccess633690e2" />
+	<MemoryAccess name="MAIN[AR]&lt;-DR" direction="write" memory="model.module.RAMd51afd5" data="model.module.Register51b62058" address="model.module.Register54e0e921" id="model.microinstruction.MemoryAccess1f47a161" />
+	<MemoryAccess name="MEM_READ_SB" direction="read" memory="model.module.RAMd51afd5" data="model.module.Register487938d8" address="model.module.Register58c9132d" id="model.microinstruction.MemoryAccess2b7de200" />
+	<MemoryAccess name="MEM_WRITE_SB" direction="write" memory="model.module.RAMd51afd5" data="model.module.Register487938d8" address="model.module.Register58c9132d" id="model.microinstruction.MemoryAccess3a590b2d" />
+
+	<!--............. end ...........................-->
+	<End id="model.microinstruction.End16c4fb42" />
+
+	<!--............. comment ...........................-->
+	<!-- none -->
+
+	<!--............. global equs ..................-->
+	<!-- none -->
+
+	<!--............. fetch sequence ................-->
+	<FetchSequence>
+		<Microinstruction microRef="model.microinstruction.TransferRtoR1e581d48" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess5bc61a29" />
+		<Microinstruction microRef="model.microinstruction.Increment7600add3" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR3e8f115d" />
+		<Microinstruction microRef="model.microinstruction.Decode2e2a8cb1" />
+	</FetchSequence>
+
+	<!--............. machine instructions ..........-->
+
+	<MachineInstruction name="RET" opcode="e005" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#f4b4bb" assemblyColors="#f4b4bb" >
+		<Microinstruction microRef="model.microinstruction.Test37cc7788" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet3aeb6bee" />
+		<Microinstruction microRef="model.microinstruction.SetCondBit779afe2d" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+		<Microinstruction microRef="model.microinstruction.Increment3618afe8" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess2b7de200" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR22fe9a55" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="CALL" opcode="d" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#82a4ea #94d8dd" assemblyColors="#82a4ea #94d8dd" >
+		<Microinstruction microRef="model.microinstruction.Test3dad1fc2" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet76a1db56" />
+		<Microinstruction microRef="model.microinstruction.SetCondBit779afe2d" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet623642a0" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR112f2c70" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess3a590b2d" />
+		<Microinstruction microRef="model.microinstruction.Increment137a6c18" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR45879590" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="POP" opcode="e004" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#abd8e4" assemblyColors="#abd8e4" >
+		<Microinstruction microRef="model.microinstruction.Test37cc7788" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet3aeb6bee" />
+		<Microinstruction microRef="model.microinstruction.SetCondBit779afe2d" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+		<Microinstruction microRef="model.microinstruction.Increment3618afe8" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess2b7de200" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR6d5bcb45" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="PUSH" opcode="e003" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#9ad5c0" assemblyColors="#9ad5c0" >
+		<Microinstruction microRef="model.microinstruction.Test3dad1fc2" />
+		<Microinstruction microRef="model.microinstruction.CpusimSet76a1db56" />
+		<Microinstruction microRef="model.microinstruction.SetCondBit779afe2d" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+		<Microinstruction microRef="model.microinstruction.TransferRtoR3b9b9c3a" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess3a590b2d" />
+		<Microinstruction microRef="model.microinstruction.Increment137a6c18" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ISZ" opcode="5" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#9dbdcc #a5a0ac" assemblyColors="#9dbdcc #a5a0ac" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Increment432402fe" />
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1f47a161" />
+		<Microinstruction microRef="model.microinstruction.Testbfcf642" />
+		<Microinstruction microRef="model.microinstruction.Increment7600add3" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="BUN" opcode="4" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#b8dfb2 #9ae686" assemblyColors="#b8dfb2 #9ae686" >
+		<Microinstruction microRef="model.microinstruction.TransferRtoR45879590" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="MUL" opcode="2" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#8c9efb #e5b19d" assemblyColors="#8c9efb #e5b19d" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Arithmetic1fe86c15" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="NOT" opcode="e002" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#affcd6" assemblyColors="#affcd6" >
+		<Microinstruction microRef="model.microinstruction.Logical70d8822" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="NOR" opcode="9" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#a7c698 #e59adf" assemblyColors="#a7c698 #e59adf" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Logical4215dda4" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="NAND" opcode="8" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#97aa98 #87d88f" assemblyColors="#97aa98 #87d88f" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Logical486088ac" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="XOR" opcode="7" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#9cabf5 #8ceac4" assemblyColors="#9cabf5 #8ceac4" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Logical27f059a2" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="OR" opcode="c" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#9281c9 #8df7e0" assemblyColors="#9281c9 #8df7e0" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Logical72f9e734" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="AND" opcode="b" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#a3c6be #98bfc5" assemblyColors="#a3c6be #98bfc5" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Logical6b199018" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="SUB" opcode="3" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#8d8ea7 #88d5ef" assemblyColors="#8d8ea7 #88d5ef" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Arithmetic53717510" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ADD" opcode="a" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#fb9b8e #daa3be" assemblyColors="#fb9b8e #daa3be" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess1d928308" />
+		<Microinstruction microRef="model.microinstruction.Arithmetic3856a6a0" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="STA" opcode="6" instructionFormat="OP ADDR" assemblyFormat="OP ADDR" instructionColors="#d0978a #b6e3fe" assemblyColors="#d0978a #b6e3fe" >
+		<Microinstruction microRef="model.microinstruction.MemoryAccess633690e2" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="HLT" opcode="e001" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#bffac6" assemblyColors="#bffac6" >
+		<Microinstruction microRef="model.microinstruction.SetCondBit779afe2d" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="OUT" opcode="f400" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#f9c2ef" assemblyColors="#f9c2ef" >
+		<Microinstruction microRef="model.microinstruction.IO2083197a" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<MachineInstruction name="INP" opcode="f800" instructionFormat="REGISTER" assemblyFormat="REGISTER" instructionColors="#a2898c" assemblyColors="#a2898c" >
+		<Microinstruction microRef="model.microinstruction.IO7496408b" />
+		<Microinstruction microRef="model.microinstruction.End16c4fb42" />
+	</MachineInstruction>
+
+	<!--............. highlighting info .............-->
+	<HighlightingInfo>
+	</HighlightingInfo>
+
+	<!--............. loading info ..................-->
+	<LoadingInfo ram="model.module.RAMd51afd5" startingAddress="0" />
+
+	<!--............. indexing info ............-->
+	<IndexingInfo indexFromRight="false" />
+
+	<!--............. program counter info ..................-->
+	<ProgramCounterInfo programCounter="model.module.Register10939547" />
+
+</Machine>
