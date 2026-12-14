@@ -1,0 +1,12 @@
+START: CALL SUB_A
+       OUT
+       HLT
+
+SUB_A: INP
+       CALL SUB_B
+       RET
+
+SUB_B: ADD ONE
+       RET
+
+ONE:   .data 1 1
