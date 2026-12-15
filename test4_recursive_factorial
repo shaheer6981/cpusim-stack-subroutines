@@ -1,0 +1,32 @@
+START:   INP              ; Read N from user into AC
+         STA N            ; Store N in memory
+         CALL FACT        ; AC = FACT(N), pushes return addr (3) to stack
+         OUT              ; Print final N! result
+         HLT              ; Stop execution
+
+FACT:    AND ZERO         ; AC = 0
+         ADD N            ; AC = N
+         NOT              ; AC = ~N (becomes 0xFFFF / -1 only when N == 0)
+         STA TEMP         ; TEMP = ~N
+         ISZ TEMP         ; TEMP = ~N + 1; skips next line if N == 0
+         BUN RECURSE      ; If N != 0, run recursive case
+
+BASE:    AND ZERO         ; Base case (N == 0): AC = 0
+         ADD ONE          ; AC = 1 (0! = 1)
+         RET              ; Return 1 to caller
+
+RECURSE: AND ZERO         ; AC = 0
+         ADD N            ; AC = N
+         PUSH             ; Save caller's N onto stack before recursive call
+         SUB ONE          ; AC = N - 1
+         STA N            ; Set N = N - 1 for the next call
+         CALL FACT        ; Recursive call: AC = FACT(N - 1)
+         STA TEMP         ; Save returned FACT(N - 1) in TEMP
+         POP              ; Restore caller's N from stack into AC
+         MUL TEMP         ; AC = N * FACT(N - 1)
+         RET              ; Return result in AC to caller
+
+ZERO:    .data 1 0
+ONE:     .data 1 1
+N:       .data 1 0
+TEMP:    .data 1 0
